@@ -1,0 +1,38 @@
+---
+title: "Сравнение на цените - САПИ:Онлайн супермаркети!"
+output: html_document
+editor_options: 
+  chunk_output_type: console
+---
+
+<style type = "text/css">
+.main-container {max-width: 1800px; margin-left: auto; margin-right: auto;}
+</style>
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = F, warning = F, message = F)
+```
+
+```{r}
+library(tidyverse)
+library(DT)
+```
+
+```{r}
+sapi <- read_csv("sapi_online_jan4.csv")
+```
+
+```{r}
+sapi %>% 
+  datatable(extensions = 'Buttons', 
+            rownames = F, 
+            filter = "top",
+                colnames = c("Дата" = "date", 
+                             "Населено място" = "location", 
+                             "Източник на цените" = "source",
+                             "Продуктова група" = "type",
+                             "Продукт" = "product", 
+                             "Мерна единица" = "unit", 
+                             "Цена" = "price"),
+                options = list(dom = 'Bfrtip', buttons = c('copy', 'csv', 'excel', 'pdf', 'print'),
+                               pageLength = 100))
